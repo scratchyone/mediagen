@@ -50,6 +50,15 @@ const httpAgent = new http.Agent({ lookup: publicOnlyLookup });
 const httpsAgent = new https.Agent({ lookup: publicOnlyLookup });
 const MAX_FETCH_BYTES = 8 * 1024 * 1024;
 const ALLOWED_FORMATS = ['png', 'jpeg', 'webp', 'gif'];
+sharp.block({ operation: ['VipsForeignLoad'] });
+sharp.unblock({
+  operation: [
+    'VipsForeignLoadPngBuffer',
+    'VipsForeignLoadJpegBuffer',
+    'VipsForeignLoadWebpBuffer',
+    'VipsForeignLoadNsgifBuffer',
+  ],
+});
 const MAX_REDIRECTS = 3;
 const MAX_INPUT_PIXELS = 4096 * 4096;
 
